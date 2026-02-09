@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công Cụ Tài Xỉu Thuật Toán Nâng Cao</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #0fcc45;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #0fcc45;
+            text-shadow: 0 0 10px rgba(15, 204, 69, 0.5);
+        }
+        
+        .subtitle {
+            color: #8a8a8a;
+            font-size: 1.1rem;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .game-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(30, 30, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #33334d;
+        }
+        
+        .analysis-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(30, 30, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #33334d;
+        }
+        
+        h2 {
+            color: #0fcc45;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #4dcc7d;
+            margin: 20px 0 10px;
+            font-size: 1.3rem;
+        }
+        
+        .dice-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+        }
+        
+        .dice {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(145deg, #2a2a3e, #1f1f2e);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #0fcc45;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            border: 2px solid #444;
+            transition: transform 0.3s;
+        }
+        
+        .dice.rolling {
+            animation: roll 0.8s ease-in-out;
+        }
+        
+        @keyframes roll {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        .result {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: rgba(15, 204, 69, 0.1);
+            border: 1px solid #0fcc45;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .roll-btn {
+            background: linear-gradient(to right, #0fcc45, #09a035);
+            color: white;
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        .roll-btn:hover {
+            background: linear-gradient(to right, #09a035, #0fcc45);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(15, 204, 69, 0.4);
+        }
+        
+        .bet-btn {
+            background-color: #33334d;
+            color: #f1f1f1;
+            flex: 1;
+            max-width: 150px;
+        }
+        
+        .bet-btn:hover {
+            background-color: #44446d;
+            transform: translateY(-3px);
+        }
+        
+        .bet-btn.active {
+            background-color: #0fcc45;
+            color: white;
+        }
+        
+        .bet-amount {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        input[type="number"] {
+            padding: 12px;
+            width: 150px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: #1f1f2e;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background-color: rgba(31, 31, 46, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #33334d;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0fcc45;
+            margin-top: 5px;
+        }
+        
+        .prediction {
+            background-color: rgba(31, 31, 46, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #33334d;
+        }
+        
+        .prediction-value {
+            font-size: 1.8rem;
+            text-align: center;
+            margin: 10px 0;
+            color: #0fcc45;
+            font-weight: bold;
+        }
+        
+        .algorithm-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: #1f1f2e;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .history {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: rgba(31, 31, 46, 0.9);
+            border-radius: 10px;
+            border: 1px solid #33334d;
+        }
+        
+        .history-item {
+            padding: 8px;
+            border-bottom: 1px solid #33334d;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .history-item.win {
+            color: #0fcc45;
+        }
+        
+        .history-item.loss {
+            color: #ff4d4d;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #33334d;
+            color: #8a8a8a;
+            font-size: 0.9rem;
+        }
+        
+        .warning {
+            color: #ffcc00;
+            font-style: italic;
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: rgba(255, 204, 0, 0.1);
+            border-radius: 8px;
+            border: 1px solid #ffcc00;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .dice-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Công Cụ Tài Xỉu Thuật Toán Nâng Cao</h1>
+            <p class="subtitle">Tích hợp AI, phân tích thống kê và dự đoán xác suất</p>
+        </header>
+        
+        <div class="main-content">
+            <section class="game-section">
+                <h2>Bàn Tài Xỉu</h2>
+                
+                <div class="dice-container">
+                    <div class="dice" id="dice1">?</div>
+                    <div class="dice" id="dice2">?</div>
+                    <div class="dice" id="dice3">?</div>
+                </div>
+                
+                <div class="result" id="result">Kết quả: Chưa xóc</div>
+                
+                <h3>Đặt cược</h3>
+                <div class="controls">
+                    <button class="bet-btn active" id="bet-tai">TÀI (Tổng 11-17)</button>
+                    <button class="bet-btn" id="bet-xiu">XỈU (Tổng 4-10)</button>
+                </div>
+                
+                <div class="bet-amount">
+                    <span>Số tiền cược:</span>
+                    <input type="number" id="bet-amount" min="100" max="1000000" value="1000" step="100">
+                </div>
+                
+                <div class="controls">
+                    <button class="roll-btn" id="roll-dice">XÓC TÀI XỈU</button>
+                </div>
+                
+                <div class="warning">
+                    Lưu ý: Đây chỉ là công cụ mô phỏng. Không khuyến khích sử dụng cho cờ bạc thực tế.
+                </div>
+            </section>
+            
+            <section class="analysis-section">
+                <h2>Phân Tích Thuật Toán</h2>
+                
+                <div class="algorithm-controls">
+                    <label for="algorithm-select">Chọn thuật toán dự đoán:</label>
+                    <select id="algorithm-select">
+                        <option value="markov">Chuỗi Markov (Phân tích chuỗi)</option>
+                        <option value="montecarlo">Monte Carlo (Mô phỏng xác suất)</option>
+                        <option value="neural">Mạng Neural (Dự đoán mẫu)</option>
+                        <option value="statistical">Thống kê xác suất cơ bản</option>
+                    </select>
+                    
+                    <label for="risk-level">Mức độ rủi ro:</label>
+                    <select id="risk-level">
+                        <option value="low">Thấp (Bảo thủ)</option>
+                        <option value="medium" selected>Trung bình (Cân bằng)</option>
+                        <option value="high">Cao (Mạo hiểm)</option>
+                    </select>
+                </div>
+                
+                <div class="prediction">
+                    <h3>Dự đoán thuật toán</h3>
+                    <div class="prediction-value" id="prediction">TÀI: 51.2% | XỈU: 48.8%</div>
+                    <p id="prediction-desc">Thuật toán Markov dự đoán xác suất tiếp theo dựa trên chuỗi 10 lần xóc gần nhất.</p>
+                </div>
+                
+                <h3>Thống kê trò chơi</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div>Tổng số lần chơi</div>
+                        <div class="stat-value" id="total-games">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div>Tỷ lệ thắng</div>
+                        <div class="stat-value" id="win-rate">0%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div>Chuỗi Tài dài nhất</div>
+                        <div class="stat-value" id="max-tai-streak">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div>Chuỗi Xỉu dài nhất</div>
+                        <div class="stat-value" id="max-xiu-streak">0</div>
+                    </div>
+                </div>
+                
+                <h3>Lịch sử gần đây</h3>
+                <div class="history" id="history">
+                    <div class="history-item">Chưa có lịch sử</div>
+                </div>
+            </section>
+        </div>
+        
+        <div class="footer">
+            <p>Công cụ Tài Xỉu Thuật Toán Nâng Cao - Phiên bản 2.0</p>
+            <p>Lưu ý: Công cụ này chỉ dành cho mục đích giáo dục và nghiên cứu thuật toán</p>
+        </div>
+    </div>
+
+    <script>
+        // Biến toàn cục
+        let balance = 10000;
+        let totalGames = 0;
+        let wins = 0;
+        let losses = 0;
+        let currentBet = 'tai';
+        let betAmount = 1000;
+        let gameHistory = [];
+        let taiStreak = 0;
+        let xiuStreak = 0;
+        let maxTaiStreak = 0;
+        let maxXiuStreak = 0;
+        let lastResults = [];
+        
+        // DOM Elements
+        const dice1 = document.getElementById('dice1');
+        const dice2 = document.getElementById('dice2');
+        const dice3 = document.getElementById('dice3');
+        const resultDiv = document.getElementById('result');
+        const betTaiBtn = document.getElementById('bet-tai');
+        const betXiuBtn = document.getElementById('bet-xiu');
+        const rollBtn = document.getElementById('roll-dice');
+        const betAmountInput = document.getElementById('bet-amount');
+        const totalGamesEl = document.getElementById('total-games');
+        const winRateEl = document.getElementById('win-rate');
+        const maxTaiStreakEl = document.getElementById('max-tai-streak');
+        const maxXiuStreakEl = document.getElementById('max-xiu-streak');
+        const historyDiv = document.getElementById('history');
+        const predictionEl = document.getElementById('prediction');
+        const predictionDesc = document.getElementById('prediction-desc');
+        const algorithmSelect = document.getElementById('algorithm-select');
+        const riskLevelSelect = document.getElementById('risk-level');
+        
+        // Khởi tạo sự kiện
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDisplay();
+            updatePrediction();
+            
+            // Sự kiện đặt cược
+            betTaiBtn.addEventListener('click', function() {
+                currentBet = 'tai';
+                betTaiBtn.classList.add('active');
+                betXiuBtn.classList.remove('active');
+            });
+            
+            betXiuBtn.addEventListener('click', function() {
+                currentBet = 'xiu';
+                betXiuBtn.classList.add('active');
+                betTaiBtn.classList.remove('active');
+            });
+            
+            // Sự kiện xóc
+            rollBtn.addEventListener('click', rollDice);
+            
+            // Sự kiện thay đổi số tiền cược
+            betAmountInput.addEventListener('change', function() {
+                betAmount = parseInt(this.value);
+                if (betAmount < 100) betAmount = 100;
+                if (betAmount > 1000000) betAmount = 1000000;
+                this.value = betAmount;
+            });
+            
+            // Sự kiện thay đổi thuật toán
+            algorithmSelect.addEventListener('change', updatePrediction);
+            riskLevelSelect.addEventListener('change', updatePrediction);
+        });
+        
+        // Hàm xóc xúc xắc
+        function rollDice() {
+            // Vô hiệu hóa nút trong khi xóc
+            rollBtn.disabled = true;
+            
+            // Thêm hiệu ứng xóc
+            dice1.classList.add('rolling');
+            dice2.classList.add('rolling');
+            dice3.classList.add('rolling');
+            
+            // Tạo kết quả ngẫu nhiên
+            const diceValues = [
+                Math.floor(Math.random() * 6) + 1,
+                Math.floor(Math.random() * 6) + 1,
+                Math.floor(Math.random() * 6) + 1
+            ];
+            
+            const sum = diceValues[0] + diceValues[1] + diceValues[2];
+            const result = sum >= 11 ? 'tai' : 'xiu';
+            
+            // Hiển thị kết quả sau khi xóc
+            setTimeout(() => {
+                dice1.classList.remove('rolling');
+                dice2.classList.remove('rolling');
+                dice3.classList.remove('rolling');
+                
+                dice1.textContent = diceValues[0];
+                dice2.textContent = diceValues[1];
+                dice3.textContent = diceValues[2];
+                
+                // Xác định thắng thua
+                const win = result === currentBet;
+                const resultText = win ? 'THẮNG' : 'THUA';
+                const resultColor = win ? '#0fcc45' : '#ff4d4d';
+                
+                resultDiv.innerHTML = `Kết quả: <span style="color:${resultColor}; font-weight:bold">${result.toUpperCase()} (${sum})</span> - Bạn đã ${resultText}`;
+                
+                // Cập nhật thống kê
+                updateStats(win, result, sum);
+                
+                // Cập nhật lịch sử
+                updateHistory(win, result, sum, diceValues);
+                
+                // Cập nhật dự đoán
+                updatePrediction();
+                
+                // Kích hoạt lại nút xóc
+                rollBtn.disabled = false;
+            }, 800);
+        }
+        
+        // Cập nhật thống kê
+        function updateStats(win, result, sum) {
+            totalGames++;
+            if (win) {
+                wins++;
+            } else {
+                losses++;
+            }
+            
+            // Cập nhật chuỗi
+            if (result === 'tai') {
+                taiStreak++;
+                xiuStreak = 0;
+                if (taiStreak > maxTaiStreak) maxTaiStreak = taiStreak;
+            } else {
+                xiuStreak++;
+                taiStreak = 0;
+                if (xiuStreak > maxXiuStreak) maxXiuStreak = xiuStreak;
+            }
+            
+            // Lưu kết quả gần đây cho phân tích
+            lastResults.push(result);
+            if (lastResults.length > 10) lastResults.shift();
+            
+            // Cập nhật hiển thị
+            updateDisplay();
+        }
+        
+        // Cập nhật hiển thị
+        function updateDisplay() {
+            totalGamesEl.textContent = totalGames;
+            const winRate = totalGames > 0 ? Math.round((wins / totalGames) * 100) : 0;
+            winRateEl.textContent = `${winRate}%`;
+            maxTaiStreakEl.textContent = maxTaiStreak;
+            maxXiuStreakEl.textContent = maxXiuStreak;
+        }
+        
+        // Cập nhật lịch sử
+        function updateHistory(win, result, sum, diceValues) {
+            const historyItem = document.createElement('div');
+            historyItem.className = `history-item ${win ? 'win' : 'loss'}`;
+            
+            const time = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            historyItem.innerHTML = `
+                <span>${time} - ${result.toUpperCase()} (${diceValues.join(', ')}) = ${sum}</span>
+                <span>${win ? 'THẮNG' : 'THUA'}</span>
+            `;
+            
+            // Thêm vào đầu danh sách
+            if (historyDiv.firstChild && historyDiv.firstChild.textContent.includes('Chưa có lịch sử')) {
+                historyDiv.removeChild(historyDiv.firstChild);
+            }
+            
+            historyDiv.insertBefore(historyItem, historyDiv.firstChild);
+            
+            // Giới hạn lịch sử hiển thị
+            if (historyDiv.children.length > 10) {
+                historyDiv.removeChild(historyDiv.lastChild);
+            }
+            
+            // Lưu vào mảng lịch sử
+            gameHistory.unshift({
+                time,
+                result,
+                sum,
+                diceValues,
+                win,
+                bet: currentBet
+            });
+        }
+        
+        // Cập nhật dự đoán thuật toán
+        function updatePrediction() {
+            const algorithm = algorithmSelect.value;
+            const riskLevel = riskLevelSelect.value;
+            
+            let taiProb, xiuProb, description;
+            
+            // Tính xác suất dựa trên thuật toán được chọn
+            switch(algorithm) {
+                case 'markov':
+                    taiProb = markovPrediction();
+                    description = "Thuật toán Markov phân tích chuỗi kết quả gần nhất để dự đoán xác suất lượt tiếp theo.";
+                    break;
+                case 'montecarlo':
+                    taiProb = monteCarloPrediction();
+                    description = "Thuật toán Monte Carlo mô phỏng 10.000 lượt xóc ngẫu nhiên để tính xác suất.";
+                    break;
+                case 'neural':
+                    taiProb = neuralPrediction();
+                    description = "Mô phỏng mạng neural nhân tạo học từ lịch sử để dự đoán kết quả tiếp theo.";
+                    break;
+                case 'statistical':
+                default:
+                    taiProb = statisticalPrediction();
+                    description = "Phân tích xác suất thống kê cơ bản dựa trên phân phối tổng 3 xúc xắc.";
+                    break;
+            }
+            
+            // Điều chỉnh theo mức độ rủi ro
+            taiProb = adjustByRiskLevel(taiProb, riskLevel);
+            xiuProb = 100 - taiProb;
+            
+            // Đảm bảo xác suất hợp lệ
+            taiProb = Math.max(5, Math.min(95, taiProb));
+            xiuProb = 100 - taiProb;
+            
+            // Cập nhật hiển thị
+            predictionEl.textContent = `TÀI: ${taiProb.toFixed(1)}% | XỈU: ${xiuProb.toFixed(1)}%`;
+            predictionDesc.textContent = description;
+        }
+        
+        // Thuật toán Markov
+        function markovPrediction() {
+            if (lastResults.length < 3) return 50.0;
+            
+            // Đếm chuyển tiếp từ trạng thái trước đó
+            let transitions = { tai: 0, xiu: 0 };
+            let lastState = lastResults[0];
+            
+            for (let i = 1; i < lastResults.length; i++) {
+                if (lastResults[i-1] === lastState) {
+                    if (lastResults[i] === 'tai') transitions.tai++;
+                    else transitions.xiu++;
+                }
+            }
+            
+            const totalTransitions = transitions.tai + transitions.xiu;
+            if (totalTransitions === 0) return 50.0;
+            
+            // Xác suất chuyển sang Tài
+            const taiProbability = (transitions.tai / totalTransitions) * 100;
+            
+            // Điều chỉnh dựa trên xu hướng hiện tại
+            const lastResult = lastResults[0];
+            const bias = lastResult === 'tai' ? -5 : 5;
+            
+            return taiProbability + bias;
+        }
+        
+        // Thuật toán Monte Carlo
+        function monteCarloPrediction() {
+            // Mô phỏng nhiều lượt xóc
+            let taiCount = 0;
+            const simulations = 10000;
+            
+            for (let i = 0; i < simulations; i++) {
+                const dice1 = Math.floor(Math.random() * 6) + 1;
+                const dice2 = Math.floor(Math.random() * 6) + 1;
+                const dice3 = Math.floor(Math.random() * 6) + 1;
+                const sum = dice1 + dice2 + dice3;
+                
+                if (sum >= 11) taiCount++;
+            }
+            
+            // Xác suất cơ bản
+            let baseProbability = (taiCount / simulations) * 100;
+            
+            // Điều chỉnh theo lịch sử gần đây
+            if (lastResults.length > 0) {
+                const recentTai = lastResults.filter(r => r === 'tai').length;
+                const recentTaiPercent = (recentTai / lastResults.length) * 100;
+                
+                // Nếu gần đây Tài xuất hiện nhiều, giảm xác suất dự đoán Tài (và ngược lại)
+                const adjustment = (50 - recentTaiPercent) * 0.2;
+                baseProbability += adjustment;
+            }
+            
+            return baseProbability;
+        }
+        
+        // Mô phỏng mạng Neural
+        function neuralPrediction() {
+            // Đây là mô phỏng đơn giản của mạng neural
+            let taiProb = 50.0;
+            
+            if (gameHistory.length === 0) return taiProb;
+            
+            // Phân tích các mẫu trong lịch sử
+            const recentGames = gameHistory.slice(0, Math.min(20, gameHistory.length));
+            const taiCount = recentGames.filter(g => g.result === 'tai').length;
+            const winCount = recentGames.filter(g => g.win).length;
+            
+            // Trọng số cho các yếu tố
+            const weightRecent = 0.4;
+            const weightWinRate = 0.3;
+            const weightStreak = 0.3;
+            
+            // Tính toán các yếu tố
+            const recentFactor = (taiCount / recentGames.length) * 100;
+            const winRateFactor = (winCount / recentGames.length) * 100;
+            const streakFactor = taiStreak > xiuStreak ? 60 : 40;
+            
+            // Kết hợp với trọng số
+            taiProb = (recentFactor * weightRecent) + 
+                     (winRateFactor * weightWinRate) + 
+                     (streakFactor * weightStreak);
+            
+            return taiProb;
+        }
+        
+        // Phân tích thống kê cơ bản
+        function statisticalPrediction() {
+            // Xác suất lý thuyết của Tài là 50% (tổng 11-17)
+            // Nhưng điều chỉnh dựa trên lịch sử thực tế
+            
+            let baseProbability = 50.0;
+            
+            if (gameHistory.length > 0) {
+                const taiCount = gameHistory.filter(g => g.result === 'tai').length;
+                const actualTaiPercent = (taiCount / gameHistory.length) * 100;
+                
+                // Kết hợp xác suất lý thuyết và thực tế
+                baseProbability = (baseProbability * 0.7) + (actualTaiPercent * 0.3);
+                
+                // Điều chỉnh thêm nếu có chuỗi
+                if (taiStreak >= 3) baseProbability -= taiStreak * 2;
+                if (xiuStreak >= 3) baseProbability += xiuStreak * 2;
+            }
+            
+            return baseProbability;
+        }
+        
+        // Điều chỉnh theo mức độ rủi ro
+        function adjustByRiskLevel(probability, riskLevel) {
+            switch(riskLevel) {
+                case 'low':
+                    // Bảo thủ: đưa về gần 50%
+                    return 50 + (probability - 50) * 0.5;
+                case 'high':
+                    // Mạo hiểm: khuếch đại sự khác biệt
+                    return probability > 50 ? 
+                           Math.min(95, probability + 15) : 
+                           Math.max(5, probability - 15);
+                case 'medium':
+                default:
+                    return probability;
+            }
+        }
+    </script>
+</body>
+  </html>
